@@ -7,6 +7,7 @@
     { "t": "系统下载", "h": "/downloads/index.html", "n": 0 },
     { "t": "工具下载", "h": "/tools/index.html", "n": 0 },
     { "t": "博客", "h": "/blog/index.html", "n": 0 },
+    { "t": "留言板", "h": "/guestbook/index.html", "n": 0 },
     { "t": "联系", "h": "/contact/index.html", "n": 0 }
   ];
 

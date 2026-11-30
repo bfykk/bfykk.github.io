@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>留言板 - 冷月技术网</title>
+<meta name="description" content="冷月技术网留言板：不用注册、不用登录，留个昵称就能写。装机问题、机型疑问、报错卡码都可以留在这里，我会看。">
+<link rel="canonical" href="https://lyjsw.dpdns.org/guestbook/">
+<meta property="og:title" content="留言板 - 冷月技术网">
+<meta property="og:description" content="不用注册、不用登录，留个昵称就能写。装机问题、报错卡码都可以留言。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lyjsw.dpdns.org/guestbook/">
+<link rel="icon" href="../assets/avatar.png">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="../index.html"><i class="dot"></i><span>冷月技术网</span></a>
+    <nav class="menu"></nav>
+    <button class="theme-btn" id="themeBtn" aria-label="切换明暗主题" title="切换明暗主题">
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.4M12 19.2v2.4M4.4 12H2M22 12h-2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></svg>
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="display:none"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.9 8.9 0 1 0 10.8 10.8z"/></svg>
+    </button>
+  </div>
+</header>
+<main class="page">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">主页</a><span>/</span><span>留言板</span></div>
+    <h1>留言板</h1>
+    <div class="prose" style="margin-top:18px">
+      <p>不用注册、不用登录，写个昵称（不写就是匿名访客）就能留。装机卡住、机型不确定、报错看不懂，都可以扔在这儿，我会看。</p>
+    </div>
+
+    <div class="gb-wrap">
+      <form class="gb-form" id="gbForm" autocomplete="off">
+        <div class="gb-row">
+          <label class="gb-label" for="gbName">昵称（可不填）</label>
+          <input class="gb-input" id="gbName" name="name" maxlength="20" placeholder="匿名访客">
+        </div>
+        <div class="gb-row">
+          <label class="gb-label" for="gbText">留言内容</label>
+          <textarea class="gb-ta" id="gbText" name="text" maxlength="500" rows="5" placeholder="机型 + 现在卡在哪一步，说清楚更快收到回复"></textarea>
+          <div class="gb-count"><span id="gbLeft">500</span> 字可用</div>
+        </div>
+        <div class="gb-actions">
+          <button class="btn" type="submit" id="gbSend">提交留言</button>
+          <span class="gb-msg" id="gbMsg"></span>
+        </div>
+        <p class="gb-tip">同一网络 30 秒内只能发一条；广告、外链、脏话会被直接删掉。</p>
+      </form>
+
+      <div class="gb-head">
+        <h2>大家的留言</h2>
+        <button class="gb-admin" type="button" id="gbAdmin" title="管理员删除留言">管理员</button>
+      </div>
+      <div class="gb-list" id="gbList"><div class="gb-empty">正在加载…</div></div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div class="l"><i class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></i><b>冷月技术网</b><span>· 重庆</span></div>
+    <div>© 2026 冷月技术网 · Built for the machines that shouldn't work</div>
+  </div>
+</footer>
+<script>(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  var sun = document.getElementById('iconSun'), moon = document.getElementById('iconMoon');
+  var stored = null;
+  try { stored = localStorage.getItem('ly-theme'); } catch(e){}
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    sun.style.display = dark ? 'block' : 'none';
+    moon.style.display = dark ? 'none' : 'block';
+  }
+  function sys(){ return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  apply(stored || sys());
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('ly-theme', next); } catch(e){}
+  });
+  var mq = window.matchMedia('(prefers-color-scheme: light)');
+  if(mq.addEventListener) mq.addEventListener('change', function(){ if(!stored) apply(sys()); });
+})();</script>
+<script src="/assets/guestbook.js"></script>
+<script src="/assets/nav.js"></script>
+</body>
+</html>
